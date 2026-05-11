@@ -1,0 +1,11 @@
+{
+  "prettier": {
+    "allowed": true
+  },
+  "completions": {
+    "lsp_fetch_timeout_ms": 100
+  },
+  "document_symbols": "on",
+  "document_folding_ranges": "on",
+  "semantic_tokens": "combined"
+}
