@@ -70,8 +70,8 @@ make build && make run
 
 In Docker on Windows PowerShell, QEMU's GUI (`-nographic` works but might not show output) and `-cdrom` path handling can behave differently. Use:
 - `-nographic` for text-only output
-- Raw paths with `-drive` for hard disk boot
-- `-boot c` to prioritize hard disk over DVD
+- `-drive file=dist/boot.bin,format=raw,if=ide -boot c` if auto-detection fails
+- Direct path for simple hard disk boot: `qemu-system-x86_64 dist/boot.bin -nographic`
 
 ---
 

@@ -33,8 +33,7 @@ You won't see anything on screen. The boot sector runs, but it doesn't touch the
 
 ```bash
 nasm -f bin src/boot/boot.asm -o dist/boot.bin
-qemu-system-x86_64 -drive file=dist/boot.bin,format=raw,if=ide -nographic
-```
+qemu-system-x86_64 dist/boot.bin -nographic
 
 Or with Make:
 ```bash
@@ -43,26 +42,57 @@ make run     # boot in QEMU
 make clean   # delete dist/
 ```
 
-## Adding Your First Output
+## Adding Output
 
-The smallest step after `jmp $` is printing a character:
+The smallest step after `jmp $` is printing characters using BIOS interrupt 0x10:
 
 ```nasm
-; Set up teletype mode (INT 0x10, AH=0x0E)
-mov ah, 0x0E
-mov al, 'H'
+; print 'OK'
+mov ah, 0x0e ; teletype mode
+mov al, 'O'
 int 0x10
 
-jmp $                   ; then loop forever
+mov ah, 0x0e
+mov al, 'K'
+int 0x10
+
+; print new line (CR + LF)
+mov ah, 0x0e
+mov al, 13
+int 0x10
+
+mov ah, 0x0e
+mov al, 10
+int 0x10
+
+; print A-Z using a loop
+mov ah, 0x0e
+mov al, 'A'
+int 0x10
+loop:
+  inc al
+  cmp al, 'Z' + 1
+  je exit
+  int 0x10
+  jmp loop
+
+exit: 
+  jmp $                   ; then loop forever
 times 510-($-$$) db 0
 db 0x55, 0xAA
 ```
 
-This prints `H` on screen, then loops. The next note in this area covers this in detail.
+This prints:
+```
+OK
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+```
+
+The next note covers this in detail.
 
 ## Files in This Project
 
-- `src/boot/boot.asm` — your boot sector source
+- `src/boot/boot.asm` — your boot sector source (prints OK + A-Z)
 - `dist/boot.bin` — assembled output (512 bytes)
 - `Makefile` — automates build and run
 
@@ -70,4 +100,5 @@ This prints `H` on screen, then loops. The next note in this area covers this in
 
 🔗 [[boot-sector-anatomy]] — what's inside the 512 bytes
 🔗 [[first-instruction-jmp]] — understanding `jmp $`
-🔗 [[asm/print-character]] — print 'H' to the screen
+🔗 [[asm/print-character]] — detailed INT 0x10 teletype mode
+🔗 [[asm/conditions]] — the loop used for A-Z

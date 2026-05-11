@@ -68,8 +68,7 @@ int 0x10
 
 ```bash
 nasm -f bin src/boot/boot.asm -o dist/boot.bin
-qemu-system-x86_64 -drive file=dist/boot.bin,format=raw,if=ide -boot c -nographic
-```
+qemu-system-x86_64 dist/boot.bin -nographic
 
 Or simply:
 ```bash

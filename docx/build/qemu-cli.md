@@ -10,14 +10,11 @@ created: 2026-05-11
 ## Basic Command
 
 ```bash
-qemu-system-x86_64 -drive file=dist/boot.bin,format=raw,if=ide -boot c -nographic
+qemu-system-x86_64 dist/boot.bin -nographic
 ```
 
 Breakdown:
-- `-drive file=dist/boot.bin` — use this file as a hard drive
-- `format=raw` — it's a raw binary, not a partition image
-- `if=ide` — attach as an IDE hard disk (makes BIOS boot from it)
-- `-boot c` — boot from first hard drive (c = hard disk)
+- `dist/boot.bin` — use this file as a hard drive (QEMU auto-detects raw binary)
 - `-nographic` — no GUI window, text only (use in terminal)
 
 ## The Key Flags
@@ -30,7 +27,15 @@ Breakdown:
 | `if=floppy` | Floppy drive | Boot sector at byte 0 of a 1.44MB image |
 | `if=cdrom` | DVD/CD | Requires ISO format, uses El Torito boot |
 
-For boot sector development, **`if=ide` with `-boot c`** is the simplest path.
+For boot sector development, **`if=ide` with `-boot c`** is the simplest path when using explicit `-drive` flags. QEMU auto-detects raw binary files when passed directly as an argument.
+
+### Drive Interface Types
+
+| Interface | Flag | Use case |
+|-----------|------|----------|
+| `if=ide` | Hard disk | BIOS can boot from it directly |
+| `if=floppy` | Floppy drive | Boot sector at byte 0 of a 1.44MB image |
+| `if=cdrom` | DVD/CD | Requires ISO format, uses El Torito boot |
 
 ### Boot Order
 
@@ -68,14 +73,13 @@ If the boot sector does `jmp $` (infinite loop), you'll see a blank screen or cu
 | Problem | Cause | Fix |
 |---------|-------|-----|
 | `Boot failed: could not read the boot disk` | No valid boot sector in the file | Check bytes 510-511 = `0x55 0xAA` |
-| Floppy boot only, no hard disk | Used `if=floppy` instead of `if=ide` | Change to `if=ide -boot c` |
+| Shows wrong output | QEMU not detecting as bootable | Use `-drive file=dist/boot.bin,format=raw,if=ide -boot c` explicitly |
 | Shows DVD/CD error first | Boot order starts with DVD | Add `-boot c` to prioritize hard disk |
-| `-cdrom` says "No such file" | Path is wrong | Use correct path, no `file=` prefix needed |
 
 ## Full Minimal Command
 
 ```bash
-qemu-system-x86_64 -drive file=dist/boot.bin,format=raw,if=ide -boot c
+qemu-system-x86_64 dist/boot.bin -nographic
 ```
 
 That's it. Everything else is optional.

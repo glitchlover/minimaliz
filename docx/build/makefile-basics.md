@@ -14,7 +14,7 @@ build:
 	nasm -f bin src/boot/boot.asm -o dist/boot.bin
 
 run:
-	qemu-system-x86_64 -drive file=dist/boot.bin,format=raw,if=ide -boot c -nographic
+	qemu-system-x86_64 dist/boot.bin -nographic
 ```
 
 Run with:
@@ -52,7 +52,7 @@ $(DIST): $(SRC)
 
 run:
 	@echo "  QEMU    $(DIST)"
-	qemu-system-x86_64 -drive file=$(DIST),format=raw,if=ide -boot c -nographic
+	qemu-system-x86_64 $(DIST) -nographic
 
 clean:
 	rm -rf dist

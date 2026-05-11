@@ -30,7 +30,7 @@ created: 2026-05-11
 nasm -f bin src/boot/boot.asm -o dist/boot.bin
 
 # Boot in QEMU
-qemu-system-x86_64 -drive file=dist/boot.bin,format=raw,if=ide -boot c -nographic
+qemu-system-x86_64 dist/boot.bin -nographic
 
 # Or use Make (from project root)
 make build && make run
