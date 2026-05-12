@@ -4,3 +4,4 @@ As an enthusiast coder, I am curious to learn about how an Operating System is m
 
 # Special Thanks To
 - [Daedalus Community](https://www.youtube.com/@DaedalusCommunity)
+- [Dragon Zap Education](https://www.youtube.com/@dragonzapeducation)
