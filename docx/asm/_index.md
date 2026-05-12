@@ -15,6 +15,7 @@ created: 2026-05-11
 - [[print-character]] — the INT 0x10 teletype mode, first output
 - [[memory-layout]] — how memory is organized in real mode
 - [[conditions]] — making decisions with FLAGS, JE, JNE, etc.
+- [[modular-asm]] — splitting code across multiple `.asm` files
 
 ## 🎯 Core Skill
 
