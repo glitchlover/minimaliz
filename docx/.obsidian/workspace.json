@@ -27,7 +27,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Bootloader.md",
+                "file": "my_notes/Bootloader.md",
                 "mode": "source",
                 "source": false
               },
@@ -93,8 +93,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "9c548b23829a67ee",
@@ -200,10 +199,10 @@
       "quartz-syncer:Quartz Syncer publication center": false
     }
   },
-  "active": "db760687f79db866",
+  "active": "90a1f9b76d22b2d6",
   "lastOpenFiles": [
-    "The Boot Process.md",
-    "Bootloader.md",
+    "my_notes/The Boot Process.md",
+    "my_notes/Bootloader.md",
     "my_notes/What is Memory.md",
     "_v 0.0.0.md",
     "my_notes",
