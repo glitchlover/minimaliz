@@ -83,7 +83,80 @@ You can use relative paths:
 | > 50 lines | Split helpers out |
 | Reusable across projects | Make a library file |
 
+## Defining Strings
+
+You can define strings as byte arrays:
+
+```nasm
+message: db "Hello World", 0
+```
+
+The `0` at the end is a **null terminator** — it marks where the string ends.
+
+## Printing a String
+
+Use `lodsb` to load bytes one at a time, and `or al, al` to check for null:
+
+```nasm
+; src/boot/print.asm
+
+; Print a null-terminated string
+print_string:
+  lodsb                 ; load byte from [si] into al, si++
+  or al, al             ; set flags based on al (zero if al=0)
+  jz str_done           ; if al == 0, string is done
+  mov ah, 0x0e
+  int 0x10              ; print the character
+  jmp print_string      ; continue to next character
+
+str_done:
+  ret
+```
+
+Then in your main file:
+
+```nasm
+%include "print.asm"
+
+message: db "Hello World", 0
+
+start:
+  mov si, message
+  call print_string
+
+  jmp $
+  times 510-($-$$) db 0
+  db 0x55, 0xAA
+```
+
+## Key Instructions
+
+| Instruction   | What it does                                           |
+| ------------- | ------------------------------------------------------ |
+| `lodsb`       | `al = [si]`, then `si = si + 1`                        |
+| `or al, al`   | sets ZF=1 if al is zero (like `cmp al, 0` but shorter) |
+| `jz str_done` | jump if zero flag is set (string ended)                |
+
+## Why `or al, al` instead of `cmp al, 0`?
+
+Both work, but `or al, al` is shorter (1 byte vs 3 bytes) and sets the same flags. It's a common x86 idiom for "check if zero".
+
+## New Line
+
+To print a new line, output ASCII 13 (carriage return) then 10 (line feed):
+
+```nasm
+mov ah, 0x0e
+mov al, 13
+int 0x10
+
+mov ah, 0x0e
+mov al, 10
+int 0x10
+```
+
 ---
 
-🔗 [[nasm-cli]] — assemble with NASM
-🔗 [[instructions]] — call your included routines
+🔗 [[print-character]] — INT 0x10 teletype mode
+🔗 [[instructions]] — MOV, CALL, RET, LODSB
+

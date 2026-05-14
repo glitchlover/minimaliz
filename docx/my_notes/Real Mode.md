@@ -1,4 +1,5 @@
 # Real Mode
+It is a compatibility mode when all intel processors started when they are switched on.
 - 1 MB of [[RAM]] accessible
     - Memory access is done through the segmentation of [[Segmentation Memory Model|memory model]].
     - It does not matter if the [[RAM]]'s size is more than 1GB, only 1MB size of address can be accessible.

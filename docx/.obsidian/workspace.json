@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "my_notes/Bootloader.md",
+                "file": "asm/instructions.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Bootloader"
+              "title": "instructions"
             }
           }
         ],
@@ -93,7 +93,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "9c548b23829a67ee",
@@ -199,14 +200,23 @@
       "quartz-syncer:Quartz Syncer publication center": false
     }
   },
-  "active": "90a1f9b76d22b2d6",
+  "active": "db760687f79db866",
   "lastOpenFiles": [
-    "my_notes/The Boot Process.md",
+    "asm/bios-interrupts.md",
+    "asm/instructions.md",
+    "asm/modular-asm.md",
+    "asm/_index.md",
+    "asm/print-character.md",
+    "_v 0.0.1.md",
+    "my_notes/Segmentation Memory Model.md",
+    "my_notes/8086 Segment Registers.md",
+    "my_notes/Calculating Absolute Offset.md",
+    "my_notes/Real Mode.md",
     "my_notes/Bootloader.md",
+    "my_notes/The Boot Process.md",
     "my_notes/What is Memory.md",
     "_v 0.0.0.md",
     "my_notes",
-    "_v 0.0.1.md",
     "build/qemu-cli.md",
     "boot/first-instruction-jmp.md",
     "boot/boot-sector-anatomy.md",
@@ -216,8 +226,6 @@
     "build/_index.md",
     "build",
     "asm/conditions.md",
-    "asm/memory-layout.md",
-    "asm/print-character.md",
-    "asm/bios-interrupts.md"
+    "asm/memory-layout.md"
   ]
 }

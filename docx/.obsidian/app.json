@@ -1,5 +1,8 @@
 {
   "newFileLocation": "current",
   "attachmentFolderPath": "Attachments",
-  "trashOption": "local"
+  "trashOption": "local",
+  "readableLineLength": false,
+  "vimMode": true,
+  "promptDelete": false
 }
