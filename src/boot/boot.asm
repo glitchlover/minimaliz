@@ -1,8 +1,7 @@
 [org 0x7c00]                          ; starts from 0x7c00
 [bits 16]                             ; this stage only executes 16bit code
 
-%include "print.asm"
-%include "print_string.asm"
+%include "welcome.asm"
 
 start:
   jmp exit
